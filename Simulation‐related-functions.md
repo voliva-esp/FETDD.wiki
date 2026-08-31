@@ -1,4 +1,4 @@
-## _simulate_
+## **_simulate_**
 
 ```python
 def simulate(cir, is_input_closed=True, is_output_closed=True, use_tetris=False, use_slicing=False,
