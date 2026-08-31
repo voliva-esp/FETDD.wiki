@@ -1,6 +1,15 @@
-Welcome to the FTDD-slicing wiki!
+## Prepare the virtual machine
 
-To get starter, here is a simple example of how to use tool to simulate a quantum circuit:
+```python
+pyenv global 3.8.20
+python -m venv .venv
+source ./.venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Code example for simulating
+
+To get starter, here is a simple example (that will be called example.py) of how to use tool to simulate a quantum circuit:
 
 ```python
 from qiskit import QuantumCircuit
@@ -15,7 +24,16 @@ tdd = simulate(cir=circuit, is_input_closed=True, is_output_closed=False, backen
 print(tdd.to_array())
 ```
 
-This code should return the following result:
+## Running the code
+
+From the working directory, and assuming the virtual machine is already activated, we need to execute the following commands:
+
+```bash
+export PYTHONPATH=.
+python3 example.py
+```
+
+And this code should return the following result:
 
 
 ```bash
