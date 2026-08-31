@@ -1,4 +1,4 @@
-## **_simulate_**
+## > _simulate_ <
 
 ```python
 def simulate(cir, is_input_closed=True, is_output_closed=True, use_tetris=False, use_slicing=False,
@@ -89,7 +89,7 @@ tdd = simulate(cir=circuit, is_input_closed=True, is_output_closed=False, backen
 print(tdd.to_array())
 ```
 
-## _contract_with_FTDD_
+## > _contract_with_FTDD_ <
 
 ```python
 def contract_with_FTDD(path, tns, indices, n)
