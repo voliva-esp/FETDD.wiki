@@ -92,7 +92,7 @@ print(tdd.to_array())
 ## > _contract_with_FTDD_ <
 
 ```python
-def contract_with_FTDD(path, tns, indices, n)
+def contract_with_FTDD(path, tns, indices, n, N=12)
 ```
 
 ### Parameters
@@ -104,3 +104,43 @@ def contract_with_FTDD(path, tns, indices, n)
 * **indices**: List of all indices of the Tensor Networks.
 
 * **n**: Number of qubits of the TN.
+
+* **N**: Determines the number of buckets to use (2^N).
+
+### Example of use
+
+This example is a simplification of the workflow. If you really want to do it this way, please study the _simulate_ function in detail. If unsure, please use the _simulate_ function to avoid any mistake.
+
+```python
+from source.Simulate import SlicedTensorNetwork, calculate_path, contract_with_FTDD
+from source.TDD_Q import cir_2_tn_lbl, get_real_qubit_num, add_inputs
+from source.IndexOrder import calculate_order
+from qiskit import QuantumCircuit
+
+
+# Params of the simulation
+full_circuit_path="./Benchmarks/MQTbench/qft_indep/qftentangled_indep_qiskit_10.qasm"
+index_order_method = 'default'
+contraction_method = 'seq'
+tensors_to_slice = []
+
+# Preparing the quantum circuit
+circuit = QuantumCircuit.from_qasm_file(full_circuit_path)
+
+tn, all_indices_lbl, depth = cir_2_tn_lbl(circuit)
+n = get_real_qubit_num(circuit)
+
+state = [0] * n
+add_inputs(tn, state, n)
+tns = [SlicedTensorNetwork(tn, [], [])]  # Only 1 to not apply slicing
+
+# Calculating the orders
+path = calculate_path(tns[0], contraction_method, tensors_to_slice=tensors_to_slice)
+index_order = calculate_order(index_order_method, tns[0].generate_tn().tensors, path, default=all_indices_lbl)
+
+# Simulate
+tdd = contract_with_FTDD(path, tns, index_order, n)
+
+# Results
+print(tdd.to_array())
+```
