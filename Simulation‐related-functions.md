@@ -7,6 +7,8 @@ def simulate(cir, is_input_closed=True, is_output_closed=True, use_tetris=False,
 
 ```
 
+Basic function for using the tool. This encapsulates all the workflow for performing a simulation. It is really encouraged to using it, as changes in the workflow can lead to high differences in the performance of the tool.
+
 ### Parameters
 
 * **cir**: Quantum circuit in the form of 'QuantumCircuit' class of qiskit.
