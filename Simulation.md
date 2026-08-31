@@ -69,3 +69,5 @@ def simulate(cir, is_input_closed=True, is_output_closed=True, use_tetris=False,
   * Reverse Cuthill-McKee (**rcm**): Classical graph-theoretic heuristic originally conceived for bandwidth reduction in sparse symmetric matrices. It aims to localize dependencies by minimizing the distance between related indices (that means, indices that in any given moment are used at the same time in any TDD of the contraction process) within the diagram's hierarchy.
 
   * Path-based Ordering (**path**): Static strategy that leverages the specific sequence of operations planned for the simulation (contraction path). It minimizes the distance in the index order of the indices involved in each contraction during the simulation process.
+
+## Metrics and how to read them
