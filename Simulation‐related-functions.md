@@ -7,6 +7,8 @@ def simulate(cir, is_input_closed=True, is_output_closed=True, use_tetris=False,
 
 ```
 
+### Parameters
+
 * **cir**: Quantum circuit in the form of 'QuantumCircuit' class of qiskit.
 
 
