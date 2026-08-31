@@ -88,3 +88,19 @@ tdd = simulate(cir=circuit, is_input_closed=True, is_output_closed=False, backen
 
 print(tdd.to_array())
 ```
+
+## _contract_with_FTDD_
+
+```python
+def contract_with_FTDD(path, tns, indices, n)
+```
+
+### Parameters
+
+* **path**: Array that contains the contraction path to use for the contraction.
+
+* **tns**: List of all Tensor Networks to contract (1 if no slicing had been applied).
+
+* **indices**: List of all indices of the Tensor Networks.
+
+* **n**: Number of qubits of the TN.
