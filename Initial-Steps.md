@@ -7,6 +7,21 @@ source ./.venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Check installation
+
+From the working directory, and assuming the virtual machine is already activated, first thing is to launch the unitary test to check that all tools and packages installed within the library works well. This can be done by the commands:
+
+```bash
+export PYTHONPATH=.
+python3 source/Test/testAll.py 
+```
+
+If no errors were detected, then the next step is to check the fidelity of the calculations. This can be done by executing the DemoFTDD.py
+
+```bash
+python3 TestFTDD/DemoFTDD.py
+```
+
 ## Code example for simulating
 
 To get starter, here is a simple example (that will be called example.py) of how to use tool to simulate a quantum circuit:
